@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<title>Jelle & Annelotte — Rocket Fuel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300;9..144,400;9..144,600;9..144,800;9..144,900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --paper: #f4efe6;
+    --paper-shade: #ebe4d6;
+    --vis: #d94f2c;
+    --int: #2b4a8a;
+    --accent: #d4a017;
+    --rule: #1a1a1a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 400;
+    line-height: 1.4;
+    padding: 60px 40px;
+    background-image:
+      radial-gradient(rgba(0,0,0,0.04) 1px, transparent 1px);
+    background-size: 4px 4px;
+  }
+
+  .page {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: var(--paper);
+    padding: 70px 80px;
+    border: 1px solid var(--ink);
+    box-shadow: 12px 12px 0 var(--ink);
+    position: relative;
+  }
+
+  .corner-stamp {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink);
+    border: 1px solid var(--ink);
+    padding: 8px 12px;
+    transform: rotate(3deg);
+    background: var(--paper-shade);
+  }
+
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .eyebrow::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--ink);
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: clamp(48px, 7vw, 92px);
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    margin-bottom: 16px;
+    font-variation-settings: "SOFT" 0, "WONK" 1;
+  }
+
+  h1 .ampersand {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--vis);
+    font-size: 1.2em;
+    vertical-align: -0.05em;
+  }
+
+  .subtitle {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 22px;
+    color: var(--ink);
+    opacity: 0.8;
+    margin-bottom: 50px;
+    max-width: 700px;
+  }
+
+  .scoreboard {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 30px;
+    align-items: center;
+    margin: 50px 0;
+    padding: 40px 30px;
+    background: var(--paper-shade);
+    border: 2px solid var(--ink);
+    position: relative;
+  }
+
+  .scoreboard::before {
+    content: 'OFFICIËLE METING';
+    position: absolute;
+    top: -10px;
+    left: 30px;
+    background: var(--paper);
+    padding: 0 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+  }
+
+  .player {
+    text-align: center;
+  }
+
+  .player-name {
+    font-family: 'Fraunces', serif;
+    font-weight: 800;
+    font-size: 28px;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+  }
+
+  .player-role {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    opacity: 0.7;
+  }
+
+  .score-row {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+  }
+
+  .score-block {
+    text-align: center;
+  }
+
+  .score-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .score-num {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 52px;
+    line-height: 1;
+    font-variation-settings: "WONK" 1;
+  }
+
+  .score-num.dominant.vis { color: var(--vis); }
+  .score-num.dominant.int { color: var(--int); }
+  .score-num.weak { opacity: 0.3; }
+
+  .versus {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 48px;
+    color: var(--accent);
+    transform: rotate(-8deg);
+  }
+
+  .verdict {
+    text-align: center;
+    margin: 40px 0 60px;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 24px;
+    line-height: 1.3;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .verdict strong {
+    font-weight: 800;
+    font-style: normal;
+  }
+
+  .verdict .highlight-vis { color: var(--vis); font-weight: 700; font-style: normal; }
+  .verdict .highlight-int { color: var(--int); font-weight: 700; font-style: normal; }
+
+  .conclusions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin: 60px 0;
+  }
+
+  .conclusion {
+    padding: 28px;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    position: relative;
+  }
+
+  .conclusion:nth-child(odd) {
+    transform: rotate(-0.4deg);
+  }
+  .conclusion:nth-child(even) {
+    transform: rotate(0.4deg);
+  }
+
+  .conclusion-num {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 36px;
+    line-height: 1;
+    color: var(--vis);
+    font-variation-settings: "WONK" 1;
+    margin-bottom: 8px;
+  }
+
+  .conclusion:nth-child(even) .conclusion-num { color: var(--int); }
+  .conclusion:nth-child(4n+3) .conclusion-num { color: var(--accent); }
+
+  .conclusion h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 800;
+    font-size: 20px;
+    line-height: 1.15;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+
+  .conclusion p {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+
+  .conclusion p + p { margin-top: 10px; }
+
+  .mirror {
+    margin: 60px 0;
+    border-top: 3px solid var(--ink);
+    border-bottom: 3px solid var(--ink);
+    padding: 40px 0;
+  }
+
+  .mirror-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .mirror-heading {
+    font-family: 'Fraunces', serif;
+    font-weight: 800;
+    font-size: 32px;
+    text-align: center;
+    margin-bottom: 30px;
+    letter-spacing: -0.01em;
+  }
+
+  .mirror-row {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 30px;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px dashed rgba(0,0,0,0.2);
+    font-size: 15px;
+  }
+
+  .mirror-row:last-child { border-bottom: none; }
+
+  .mirror-row .left,
+  .mirror-row .right {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .mirror-row .left {
+    text-align: right;
+    color: var(--vis);
+  }
+
+  .mirror-row .right {
+    text-align: left;
+    color: var(--int);
+  }
+
+  .mirror-row .label {
+    text-align: center;
+    font-style: italic;
+    color: var(--ink);
+    opacity: 0.85;
+  }
+
+  .tldr {
+    margin: 60px 0;
+    padding: 36px 44px;
+    border: 2px solid var(--ink);
+    background: var(--paper-shade);
+    position: relative;
+  }
+
+  .tldr-label {
+    position: absolute;
+    top: -12px;
+    left: 30px;
+    background: var(--paper);
+    padding: 0 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    font-weight: 700;
+  }
+
+  .tldr p {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 1.45;
+    color: var(--ink);
+    letter-spacing: -0.005em;
+  }
+
+  .footer {
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .footer .tagline {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: 16px;
+    text-transform: none;
+    letter-spacing: 0;
+    max-width: 400px;
+    text-align: right;
+  }
+
+  @media (max-width: 768px) {
+    body { padding: 20px 10px; }
+    .page { padding: 30px 25px; box-shadow: 6px 6px 0 var(--ink); }
+    .conclusions { grid-template-columns: 1fr; gap: 20px; }
+    .scoreboard { grid-template-columns: 1fr; }
+    .versus { transform: rotate(0); font-size: 32px; }
+    .mirror-row { grid-template-columns: 1fr; gap: 4px; text-align: center; }
+    .mirror-row .left, .mirror-row .right { text-align: center; }
+    .corner-stamp { position: static; display: inline-block; margin-bottom: 20px; transform: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="corner-stamp">Rocket Fuel · 2026</div>
+
+    <div class="eyebrow">Crystallizer Results — Werksessie morgen</div>
+
+    <h1>Jelle <span class="ampersand">&</span><br>Annelotte</h1>
+
+    <p class="subtitle">Wat de Crystallizer-test zegt over de samenwerking, en wat dat betekent voor de werksessie van morgen.</p>
+
+    <div class="scoreboard">
+      <div class="player">
+        <div class="player-name">Jelle</div>
+        <div class="player-role">CEO · Visionary</div>
+        <div class="score-row">
+          <div class="score-block">
+            <div class="score-label">Visionary</div>
+            <div class="score-num dominant vis">81</div>
+          </div>
+          <div class="score-block">
+            <div class="score-label">Integrator</div>
+            <div class="score-num weak">35</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="versus">vs.</div>
+
+      <div class="player">
+        <div class="player-name">Annelotte</div>
+        <div class="player-role">Chief of Staff · Integrator</div>
+        <div class="score-row">
+          <div class="score-block">
+            <div class="score-label">Visionary</div>
+            <div class="score-num weak">42</div>
+          </div>
+          <div class="score-block">
+            <div class="score-label">Integrator</div>
+            <div class="score-num dominant int">89</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="verdict">Rocket Fuel zegt: <strong>één persoon boven de 70, de ander onder de 50</strong> = sterke match. Jelle is <span class="highlight-vis">tekstboek-Visionary</span>. Annelotte is <span class="highlight-int">tekstboek-Integrator</span>. Geen kleine indicatie. Een tweeling-uit-het-handboek.</p>
+
+    <div class="tldr">
+      <div class="tldr-label">TL;DR</div>
+      <p>Jelle bedenkt waar we heen gaan. Annelotte zorgt dat we er komen. Jelle ontsteekt de motor, Annelotte houdt hem draaiend. Wat de één van nature niet doet, doet de ander wel. Eén ding ontbreekt: iemand die deals sluit.</p>
+    </div>
+
+    <div class="mirror">
+      <div class="mirror-title">⟵ Spiegelbeeld ⟶</div>
+      <div class="mirror-heading">Waar de één hoog scoort, scoort de ander laag</div>
+
+      <div class="mirror-row">
+        <div class="left">5 ← Jelle</div>
+        <div class="label">"Ik ben de schepper van de bedrijfsvisie"</div>
+        <div class="right">Annelotte → 2</div>
+      </div>
+      <div class="mirror-row">
+        <div class="left">5 ← Jelle</div>
+        <div class="label">"Ik denk extern en futuristisch"</div>
+        <div class="right">Annelotte → 1</div>
+      </div>
+      <div class="mirror-row">
+        <div class="left">2 ← Jelle</div>
+        <div class="label">"Ik vertaal visie naar iets uitvoerbaars"</div>
+        <div class="right">Annelotte → 5</div>
+      </div>
+      <div class="mirror-row">
+        <div class="left">1 ← Jelle</div>
+        <div class="label">"Ik zet operationele structuur op"</div>
+        <div class="right">Annelotte → 5</div>
+      </div>
+      <div class="mirror-row">
+        <div class="left">5 ← Jelle</div>
+        <div class="label">"Ik verlies interesse, struggle met follow-through"</div>
+        <div class="right">Annelotte → 1</div>
+      </div>
+      <div class="mirror-row">
+        <div class="left">1 ← Jelle</div>
+        <div class="label">"Ik laat de trains on time rijden"</div>
+        <div class="right">Annelotte → 4</div>
+      </div>
+      <div class="mirror-row">
+        <div class="left">5 ← Jelle</div>
+        <div class="label">"Ik ben de entrepreneurial spark plug"</div>
+        <div class="right">Annelotte → 1</div>
+      </div>
+      <div class="mirror-row">
+        <div class="left">1 ← Jelle</div>
+        <div class="label">"Ik bouw accountability-infrastructuur"</div>
+        <div class="right">Annelotte → 5</div>
+      </div>
+    </div>
+
+    <div class="conclusions">
+      <div class="conclusion">
+        <div class="conclusion-num">01</div>
+        <h3>Accountability wordt het echte werk</h3>
+        <p>Jelle houdt niet van vastgehouden worden (Q24=5) en vindt het lastig anderen aansprakelijk te houden (Q22=1). Annelotte is comfortabel met beide kanten (Q22=5).</p>
+        <p><strong>Concreet:</strong> spreek expliciet af hoe Annelotte Jelle mag houden aan commitments. Zonder dat mandaat krijgt zij verantwoordelijkheid zonder autoriteit.</p>
+      </div>
+
+      <div class="conclusion">
+        <div class="conclusion-num">02</div>
+        <h3>Jelle inspireert, Annelotte ontwikkelt</h3>
+        <p>Jelle scoort 5 op leiderschap en optimisme, maar 2 op manager van mensen. Klassiek Visionary-patroon. Hij is een lichtbron.</p>
+        <p><strong>Concreet:</strong> teamontwikkeling en MT-aansturing zit bij Annelotte (Q7=4, Q26=4). Check vooraf of zij dat mandaat ook formeel krijgt.</p>
+      </div>
+
+      <div class="conclusion">
+        <div class="conclusion-num">03</div>
+        <h3>Annelotte is de complex-problem-knoopdoorhakker</h3>
+        <p>Annelotte scoort 4 op het creatief oplossen van complexe problemen (Q5) en 4 op analytisch denken (Q23). Jelle scoort daar 3 en 2.</p>
+        <p><strong>Concreet:</strong> wanneer een vraagstuk vastloopt op complexiteit, is Annelotte degene die het doorhakt. Niet uitbesteden, niet doorschuiven. Geef haar die ruimte.</p>
+      </div>
+
+      <div class="conclusion">
+        <div class="conclusion-num">04</div>
+        <h3>Sales-closing zit bij geen van beiden</h3>
+        <p>Jelle Q33=2, Annelotte Q33=2. Jelle doet wel de strategische relaties (Q30=4), Annelotte niet (Q30=1).</p>
+        <p><strong>Concreet:</strong> voor BiTS-partners en contracten een derde nodig. Iemand die wel sluit.</p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div>
+        <div>Crystallizer · Rocket Fuel by Wickman & Winters</div>
+        <div style="margin-top:6px;">Werksessie · 12 mei 2026 · 2 uur</div>
+      </div>
+      <div class="tagline">"Visionary zonder Integrator is een dagdroom. Integrator zonder Visionary is een spreadsheet. Samen: raket."</div>
+    </div>
+  </div>
+</body>
+</html>
